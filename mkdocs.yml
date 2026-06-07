@@ -1,0 +1,16 @@
+site_name: AgentEval
+site_description: Behavioral regression testing for AI agents
+repo_url: https://github.com/agent-eval/agent-eval
+
+theme:
+  name: mkdocs
+
+nav:
+  - Home: index.md
+  - Quick start: quickstart.md
+  - RAG mode: rag.md
+  - CI integration: ci.md
+
+markdown_extensions:
+  - admonition
+  - codehilite

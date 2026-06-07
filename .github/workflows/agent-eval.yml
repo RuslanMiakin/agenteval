@@ -1,0 +1,49 @@
+name: Agent Regression Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install AgentEval
+        run: pip install -e ".[dev]"
+
+      - name: Run agent (capture)
+        run: python examples/order_bot/run.py
+
+      - name: Check vs baseline
+        uses: ./
+        with:
+          agent: order-bot
+          install: .
+
+      - name: Run test suite YAML
+        run: agent-eval run-tests tests/agents/order_bot.yaml --baseline .agent-eval/baseline.json
+
+  explain-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install AgentEval
+        run: pip install -e ".[dev]"
+
+      - name: Capture run and emit explain JSON
+        run: |
+          python examples/order_bot/run.py
+          agent-eval explain --agent order-bot --baseline .agent-eval/baseline.json --json > explain.json
+          python -c "import json; p=json.load(open('explain.json')); assert 'verdict' in p and 'behavior' in p"

@@ -1,0 +1,15 @@
+.agent-eval/runs.db
+!.agent-eval/baseline.json
+!.agent-eval/baselines/
+!.agent-eval/config.toml
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.db
+site/

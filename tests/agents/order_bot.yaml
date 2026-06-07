@@ -1,0 +1,7 @@
+agent: examples.order_bot.run:run_order_bot
+agent_name: order-bot
+cases:
+  - name: order_lookup
+    input: "Where is order #12345?"
+    evaluators:
+      - contains: "FedEx"

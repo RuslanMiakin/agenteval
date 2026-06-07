@@ -1,0 +1,37 @@
+name: AgentEval Regression Check
+description: Run agent-eval check against a committed behavior baseline
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  agent:
+    description: Agent name to check
+    required: true
+  baseline:
+    description: Path to baseline JSON (default .agent-eval/baseline.json)
+    required: false
+    default: .agent-eval/baseline.json
+  python-version:
+    description: Python version
+    required: false
+    default: "3.11"
+  install:
+    description: pip install spec (use . for local checkout)
+    required: false
+    default: agent-eval
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install AgentEval
+      shell: bash
+      run: pip install "${{ inputs.install }}"
+
+    - name: agent-eval check
+      shell: bash
+      run: agent-eval check --agent "${{ inputs.agent }}" --baseline "${{ inputs.baseline }}"
